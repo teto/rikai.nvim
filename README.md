@@ -127,8 +127,10 @@ text cancels a pending popup. Use `0` for a popup on the next event-loop turn.
 
 ## Standalone executable
 
-The core of rikai does not depend on Neovim, so it also ships a `rikai`
-command line tool (installed in the `bin` folder of the rock):
+rikai also ships a `rikai` command line tool (installed in the `bin` folder of
+the rock). It reuses the plugin code by running it with `nvim -l`, so `nvim`
+must be in your `PATH` and the Lua dependencies reachable via
+`LUA_PATH`/`LUA_CPATH`:
 
 ```console
 $ rikai lookup 見            # print the dictionary entry as markdown
@@ -138,14 +140,9 @@ $ rikai download [kanjidb|jmdictdb|kanjivg]
 $ rikai check                # equivalent of :checkhealth rikai
 ```
 
-It runs with any Lua 5.1+/LuaJIT interpreter able to load the Lua dependencies
-(`luajit bin/rikai lookup 見` from a checkout), or via Neovim with
-`nvim -l bin/rikai lookup 見`.
-Dictionaries are shared with the plugin (`$XDG_DATA_HOME/nvim/rikai` by default).
-Since `vim.g.rikai` is not available, the configuration is read from the Lua file
-pointed at by `$RIKAI_CONFIG` (default `$XDG_CONFIG_HOME/rikai/config.lua`),
-which must return a table with the same keys as `vim.g.rikai`.
-Downloading dictionaries requires `curl` and `unzip`.
+Neovim is started with `--clean`, so your `vim.g.rikai` settings are not
+applied; dictionaries are read from the default location
+(`$XDG_DATA_HOME/nvim/rikai`).
 
 
 # Roadmap 

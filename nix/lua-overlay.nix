@@ -28,10 +28,18 @@ final: prev: {
           pkgs.librsvg
         ];
 
-        # runtime dependencies of the standalone `rikai` executable
+        # runtime dependencies of the standalone `rikai` executable (runs via `nvim -l`)
         postFixup = ''
           wrapProgram $out/bin/rikai \
-            --prefix PATH : ${pkgs.lib.makeBinPath [ pkgs.sudachi-rs pkgs.curl pkgs.unzip pkgs.librsvg ]}
+            --prefix PATH : ${
+              pkgs.lib.makeBinPath [
+                pkgs.neovim-unwrapped
+                pkgs.sudachi-rs
+                pkgs.curl
+                pkgs.unzip
+                pkgs.librsvg
+              ]
+            }
         '';
 
         meta = {

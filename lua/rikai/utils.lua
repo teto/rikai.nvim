@@ -1,12 +1,11 @@
 local logger = require("rikai.log")
-local platform = require("rikai.platform")
 
 local M = {}
 
 ---@param msg string
 function M.notify(msg, level)
 	logger:debug("notify:" .. msg)
-	platform.notify(msg, level)
+	vim.notify(msg, level)
 end
 
 --- You may need to unpack the result
@@ -14,15 +13,15 @@ end
 ---@param op function
 ---@return any
 function M.timeit(name, op, ...)
-	local start = platform.now()
+	local start = vim.uv.now()
 	local res = { op(...) }
-	local end_time = platform.now()
+	vim.uv.update_time()
+	local end_time = vim.uv.now()
 	logger:debug(name .. " operation took " .. tostring(end_time - start) .. "ms")
-	return (table.unpack or unpack)(res)
+	return unpack(res)
 end
 
 --- aint it weird that nvim commands dont pass columns ?
---- (neovim only)
 ---@return table
 function M.get_visual_selection()
 	local mode = vim.fn.mode()

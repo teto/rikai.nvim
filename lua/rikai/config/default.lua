@@ -1,6 +1,4 @@
 local image = require("rikai.image")
-local platform = require("rikai.platform")
-local data_dir = platform.stdpath("data") .. "/rikai"
 
 ---@class RikaiConfigDictionaries
 ---@field kanjidb string path towards a https://github.com/odrevet/edict_database's compatible db
@@ -17,7 +15,7 @@ local data_dir = platform.stdpath("data") .. "/rikai"
 ---@field max_width integer
 
 ---@class RikaiConfig
----@field log_level integer logging level (see vim.log.levels)
+---@field log_level vim.log.levels logging level
 ---@field popup_options RikaiConfigPopupOptions
 ---@field dictionaries RikaiConfigDictionaries
 ---@field tokenizer "sudachi" for now only "sudachi" is supported
@@ -28,11 +26,11 @@ local data_dir = platform.stdpath("data") .. "/rikai"
 local JapDefaultConfig = {
 
 	dictionaries = {
-		kanjidb = data_dir .. "/kanji.db",
-		jmdictdb = data_dir .. "/expression.db",
-		kanjivg = data_dir .. "/kanji",
+		kanjidb = vim.fn.stdpath("data") .. "/rikai/kanji.db",
+		jmdictdb = vim.fn.stdpath("data") .. "/rikai/expression.db",
+		kanjivg = vim.fn.stdpath("data") .. "/rikai/kanji",
 	},
-	log_level = platform.levels.WARN,
+	log_level = vim.log.levels.WARN,
 	tokenizer = "sudachi",
 	live_popup_delay = 500,
 

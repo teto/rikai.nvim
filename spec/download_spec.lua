@@ -1,6 +1,5 @@
 describe("download command #mock", function()
-	local download
-	local original_fetch
+	local original_request
 	local requested_urls
 
 	setup(function()
@@ -9,17 +8,17 @@ describe("download command #mock", function()
 	end)
 
 	before_each(function()
-		download = require("rikai.download")
-		original_fetch = download.fetch
+		original_request = vim.net.request
 		requested_urls = {}
-		download.fetch = function(url, _outpath)
+		vim.net.request = function(url, _options, callback)
 			requested_urls[#requested_urls + 1] = url
-			return "mock download failure"
+			callback("mock download failure", nil)
+			return 0
 		end
 	end)
 
 	after_each(function()
-		download.fetch = original_fetch
+		vim.net.request = original_request
 	end)
 
 	teardown(function()
