@@ -14,6 +14,7 @@ The name is inspired by the great browser [rikaitan][rikaitan] plugin.
 - [How to use ?](#how-to-use-)
   - [Search dictionary](#search-dictionary)
   - [Live highlighting](#live-highlighting)
+  - [Standalone executable](#standalone-executable)
 - [Roadmap](#roadmap)
 - [Tricks](#tricks)
   - [Read out-loud the search entry](#read-out-loud-the-search-entry)
@@ -123,6 +124,25 @@ vim.g.rikai = {
 The delay restarts on cursor movement and is independent of Neovim's
 `updatetime`. Leaving the window or buffer, entering Insert mode, or editing
 text cancels a pending popup. Use `0` for a popup on the next event-loop turn.
+
+## Standalone executable
+
+rikai also ships a `rikai` command line tool (installed in the `bin` folder of
+the rock). It reuses the plugin code by running it with `nvim -l`, so `nvim`
+must be in your `PATH` and the Lua dependencies reachable via
+`LUA_PATH`/`LUA_CPATH`:
+
+```console
+$ rikai lookup 見            # print the dictionary entry as markdown
+$ echo 東京都に行きます | rikai lookup   # tokenizes and looks up the first token
+$ rikai tokenize 日高屋に行った
+$ rikai download [kanjidb|jmdictdb|kanjivg]
+$ rikai check                # equivalent of :checkhealth rikai
+```
+
+Neovim is started with `--clean`, so your `vim.g.rikai` settings are not
+applied; dictionaries are read from the default location
+(`$XDG_DATA_HOME/nvim/rikai`).
 
 
 # Roadmap 

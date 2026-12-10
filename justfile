@@ -23,6 +23,12 @@ test:
     # @busted --lua=nlua
     lx test
 
+# smoke test the standalone executable (requires the dictionaries)
+test-standalone:
+    bin/rikai check
+    bin/rikai lookup 見
+    echo 東京都に行きます | bin/rikai tokenize
+
 # check types
 emmylua_check:
     # VIMRUNTIME=$(nvim --headless +'echo $VIMRUNTIME' -cq)
